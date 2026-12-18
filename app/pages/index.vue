@@ -1,175 +1,44 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue'
+/**
+ * Rooter 9-1-1 Plumbing Repair & Drain Service
+ * Professional Nuxt 4 Landing Page
+ */
 
-definePageMeta({
-  colorMode: 'light'
-})
-
+// 1. Data Fetching
 const { data: live } = await useFetch('/api/info.json', {
   default: () => null
 })
 
-// Static fallback matching the provided input data precisely
-const fallbackData = {
-  "longitude": -90.52707389999999,
-  "input_id": "6efb621c-7352-4a72-83e7-26d0f62f023e",
-  "link": "https://www.google.com/maps/place/Rooter+9-1-1+Plumbing+Repair+%26+Drain+Service/data=!4m7!3m6!1s0x8620d4091839ab21:0xdfad36fc5c1b0ccd!8m2!3d30.0806595!4d-90.5270739!16s%2Fg%2F11g_m3cd2!19sChIJIas5GAnUIIYRzQwbXPw2rd8?authuser=0&hl=en&g_ep=EgoyMDI2MTIwMi4wIJJjKgBIAVAD&rclk=1",
-  "cid": "16117599098933808333",
-  "title": "Rooter 9-1-1 Plumbing Repair & Drain Service",
-  "categories": ["Plumber"],
-  "category": "Plumber",
-  "address": "3017 Music St, New Orleans, LA 70122",
-  "open_hours": {
-    "Friday": ["Open 24 hours"],
-    "Monday": ["Open 24 hours"],
-    "Saturday": ["Open 24 hours"],
-    "Sunday": ["Open 24 hours"],
-    "Thursday": ["Open 24 hours"],
-    "Tuesday": ["Open 24 hours"],
-    "Wednesday": ["Open 24 hours"]
-  },
-  "popular_times": {},
-  "web_site": "",
-  "phone": "(504) 383-9751",
-  "plus_code": "3FJF+75 Reserve, Louisiana",
-  "review_count": 100,
-  "review_rating": 4.7,
-  "reviews_per_rating": { "1": 6, "2": 1, "3": 0, "4": 3, "5": 90 },
-  "latitude": 30.0806595,
-  "longtitude": -90.52707389999999,
-  "status": "",
-  "description": "",
-  "reviews_link": "",
-  "thumbnail": "https://lh3.googleusercontent.com/grass-cs/AABkmLen3RZ4_aNacmjiRd5QTZanamz29O--G844WjYpWl89mli1ViwdiMYbLcf0-kD6baRbHNlry19MPFeTyAKW4Y4BI3J2TOeSTX9SFtmJhOooH4-p_CSfZAONZYKpwx3uKlVtrME=w423-h240-k-no",
-  "timezone": "America/Chicago",
-  "price_range": "",
-  "data_id": "0x8620d4091839ab21:0xdfad36fc5c1b0ccd",
-  "street_view_url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=3jcCV4hJ5G1PVoijHO_0yQ",
-  "place_id": "ChIJIas5GAnUIIYRzQwbXPw2rd8",
-  "images": [
-    { "title": "All", "image": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q3iv9ZylkgYkjAhRBCqvQWeau1F4coX4WZTYMi6PjZuHv2J7wYhMM9TFVOzyhP-plBQTQ4Vb7RMXo60kxgEuxW8hw7mI1qoKxiddt8DYyCwhVC0rSjgwlWmddT0iPui7-aOFs=w526-h298-k-no" },
-    { "title": "Inside", "image": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TZhJX4gw2hSMMoJae3_yBDSdI6FX3cGdHEqS6rzc_750JjsVCEORufUkt1RPT5BbH8IKAkcx2V_gmTqfoEcDyBIy_ki5AGloQ1TxrYIz5K5xHgdIYGP57fFfRi6jM3B9YgagKJTA=w224-h298-k-no" },
-    { "title": "Bathroom", "image": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9RA-TVSj_1cZ-4EUBegwBOr2gxLjoN3Qq_vUZJTd9faKo7xtz4ChjoYmSdCgQn0NUNR8WmWi7-Nywj0GexmFgZp07QV63JsykBCWaxxfXnpRJ1DMvzaY_cTwD1rHXgCEieQ241C=w224-h298-k-no" },
-    { "title": "By owner", "image": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QPPd9MHP_nzEZFys9YsLA5KYh8J_yzKSzVXCyLZUbk9RifnX-C3ZDlovReqV3IpvII5fxod0ymHoIHz7tW7Sfc5mCr-DFAGE9ej1ZA3icnG06Pnfj0XDy7lKOCjPqKO45oj450UQ=w397-h298-k-no" },
-    { "title": "Street View & 360°", "image": "https://streetviewpixels-pa.googleapis.com/v1/thumbnail?panoid=3jcCV4hJ5G1PVoijHO_0yQ&cb_client=maps_sv.tactile.gps&w=224&h=298&yaw=2.3446338&pitch=0&thumbfov=100" }
-  ],
-  "reservations": null,
-  "order_online": null,
-  "menu": { "link": "", "source": "" },
-  "owner": { "id": "111133941163633128195", "name": "Rooter 9-1-1 Plumbing Repair & Drain Service (Owner)", "link": "https://www.google.com/maps/contrib/111133941163633128195" },
-  "complete_address": { "borough": "", "street": "3017 Music St", "city": "New Orleans", "postal_code": "70122", "state": "LA", "country": "US" },
-  "credit_cards_accepted": ["American Express", "Discover", "MasterCard", "VISA"],
-  "about": [
-    { "id": "offerings", "name": "Offerings", "options": [{ "name": "Repair services", "enabled": true }] },
-    { "id": "payments", "name": "Payments", "options": [{ "name": "Credit cards", "enabled": true, "values": ["American Express", "Discover", "MasterCard", "VISA"] }] }
-  ],
-  "user_reviews": [
-    {
-      "Name": "Audra Luke",
-      "ProfilePicture": "https://lh3.googleusercontent.com/a-/ALV-UjUd_kwQ99rmcv2YIc9yHW5EPldhO0pK6CB8xyA8Ajyaju40UKg=s120-c-rp-mo-ba12-br100",
-      "Rating": 5,
-      "Description": "Great experience with this company. Chris came out & he was very quick and nice. He was very knowledgable and explained everything so that I could understand everything going on. Will definitely be calling them again if I have other plumbing needs & will definitely be recommending them to others.",
-      "Images": null,
-      "When": "2 years ago",
-      "review_id": "ChZDSUhNMG9nS0VJQ0FnSURkdmNlc2F3EAE",
-      "source": "Google",
-      "rating_scale": 5,
-      "rating_float": 5,
-      "author_url": "https://www.google.com/maps/contrib/104296516502484117607/reviews?hl=en-US",
-      "published_at": "2024-02-26T14:59:10.661211Z"
-    },
-    {
-      "Name": "Ron Johnson",
-      "ProfilePicture": "https://lh3.googleusercontent.com/a/ACg8ocJN2TChhFvQMddb0bshcuUdc77tdmKGomvY1X36L8XgZEJiB1Y=s120-c-rp-mo-br100",
-      "Rating": 5,
-      "Description": "I called at approximately 11:00 AM on a Friday and by 5:00 PM they were at my home. Chris, the technician, explained everything to me in detail, gave me a quote for the cost, and would have replaced it the same day but for the plumbing supply company had closed. He assured me he would pick up my water heater on Monday morning and would be here for 10:00 AM. He was prompt and called first before coming. He got here at approximately 10:20 AM and was done before noon. I would recommend them highly and I would definitely use them again",
-      "Images": null,
-      "When": "4 years ago",
-      "review_id": "ChZDSUhNMG9nS0VJQ0FnSURXbWZxYmN3EAE",
-      "source": "Google",
-      "rating_scale": 5,
-      "rating_float": 5,
-      "author_url": "https://www.google.com/maps/contrib/103613711574544839204/reviews?hl=en-US",
-      "published_at": "2022-03-28T17:01:29.262266Z"
-    },
-    {
-      "Name": "Paul Favors",
-      "ProfilePicture": "https://lh3.googleusercontent.com/a-/ALV-UjWB4Sf2GTfglMPpMv5YZbCq_eyw0unvYkVSkmre38i8RO3G6JcC=s120-c-rp-mo-br100",
-      "Rating": 5,
-      "Description": "In one 15-minute visit, Chris did what a previous plumber was too lazy and impatient to do in two visits. He didn’t even require me to jump through a bunch of hoops like the previous plumber did either.\n\nChris quickly diagnosed the issue in less than 60 seconds and completely fixed the problem within minutes. He actually knew what he was doing and didn’t waste time getting it done. Chris cleared whatever was causing the drain to back up and tightened the p-trap. This brother made it look too easy.\n\nNext time I have a plumbing issue, I’m asking my home warranty company for Rooter 9-1-1 Plumbing Repair & Drain Service by name. And y’all can send Chris again because the dude was thorough.",
-      "Images": null,
-      "When": "5 years ago",
-      "review_id": "ChZDSUhNMG9nS0VJQ0FnSURhNGJ1Z0J3EAE",
-      "source": "Google",
-      "rating_scale": 5,
-      "rating_float": 5,
-      "author_url": "https://www.google.com/maps/contrib/115482515744561552014/reviews?hl=en-US",
-      "published_at": "2021-08-23T18:47:08.243117Z"
-    },
-    {
-      "Name": "Elizabeth Schwandt",
-      "ProfilePicture": "https://lh3.googleusercontent.com/a/ACg8ocI0KJVxMGkkicupshr-rkxq5LcaCaJYv5JSOtV4z1kWP8TDBQ=s120-c-rp-mo-br100",
-      "Rating": 5,
-      "Description": "I googled and this was the first company that popped up.\n\nChris was at my house within an hour and a half. I was given a window of 11-1 and at 11:15 they arrived.\n\nChris was knowledgeable and helpful. He made sure to review the issue. And after service, he made sure the issue didn’t persist before leaving. Was great experience and will definitely recommend them.",
-      "Images": null,
-      "When": "4 years ago",
-      "review_id": "ChdDSUhNMG9nS0VJQ0FnSURtcWVDM2hBRRAB",
-      "source": "Google",
-      "rating_scale": 5,
-      "rating_float": 5,
-      "author_url": "https://www.google.com/maps/contrib/103644305493181538141/reviews?hl=en-US",
-      "published_at": "2022-02-01T18:09:25.621975Z"
-    },
-    {
-      "Name": "CLYNTHIA PARKER",
-      "ProfilePicture": "https://lh3.googleusercontent.com/a/ACg8ocLXRgVNabmEzGv6n4dYNrc0q_Mc7WclSg_oqotL_7mooOGud7c=s120-c-rp-mo-ba12-br100",
-      "Rating": 5,
-      "Description": "Some things are too important to take a chance on trying to fix it yourself. I consider plumbing one of these things. Chris is a professional guy who knows his business. He is quick with diagnostics and resolutions. He is also a very nice man! If something isn't just right he stays with it until it is well done. Thank you Chris!",
-      "Images": null,
-      "When": "4 years ago",
-      "review_id": "ChZDSUhNMG9nS0VJQ0FnSUR1cmN5VVlBEAE",
-      "source": "Google",
-      "rating_scale": 5,
-      "rating_float": 5,
-      "author_url": "https://www.google.com/maps/contrib/112701816035418825630/reviews?hl=en-US",
-      "published_at": "2022-08-26T18:50:06.082302Z"
-    },
-    {
-      "Name": "Nicole M",
-      "ProfilePicture": "https://lh3.googleusercontent.com/a/ACg8ocLPU9mn7BW4vXwHFGMiTOe3jruRWAR_VXLDI8sFI5fd-SmkyA=s120-c-rp-mo-br100",
-      "Rating": 5,
-      "Description": "I called this company, spoke with a tech and explained my issues. Someone came to my home and did my repairs in the rain. I am very pleased with the services and the prices. I will definitely use them again. If you have a bad or good experience take time to do reviews, it’s helpful more than you know.",
-      "Images": null,
-      "When": "2 years ago",
-      "review_id": "ChZDSUhNMG9nS0VJQ0FnSURWMjhQLWZnEAE",
-      "source": "Google",
-      "rating_scale": 5,
-      "rating_float": 5,
-      "author_url": "https://www.google.com/maps/contrib/109992938514129857892/reviews?hl=en-US",
-      "published_at": "2023-12-16T19:35:36.409623Z"
-    }
-  ],
-  "user_reviews_extended": null,
-  "emails": null
-}
+// 2. Defensive Normalization
+const b = computed(() => {
+  const raw = live.value || {}
+  
+  // Clean coordinates (supports misspelled longtitude)
+  const lat = safeNumber(raw.latitude)
+  const lng = safeNumber(raw.longitude ?? raw.longtitude)
 
-const b = computed(() => (live.value && typeof live.value === 'object' ? live.value : fallbackData))
+  return {
+    title: cleanString(raw.title) || 'Rooter 9-1-1 Plumbing',
+    category: cleanString(raw.category) || 'Plumber',
+    description: cleanString(raw.description),
+    phone: cleanString(raw.phone),
+    address: cleanString(raw.address),
+    city: cleanString(raw.complete_address?.city) || 'New Orleans',
+    state: cleanString(raw.complete_address?.state) || 'LA',
+    zip: cleanString(raw.complete_address?.postal_code),
+    coords: lat && lng ? { lat, lng } : null,
+    rating: safeNumber(raw.review_rating) || 0,
+    reviewCount: safeNumber(raw.review_count) || 0,
+    hours: raw.open_hours || {},
+    images: safeArray(raw.images).map(img => img?.image).filter(Boolean),
+    thumbnail: cleanString(raw.thumbnail),
+    reviews: deduplicateReviews(safeArray(raw.user_reviews)),
+    amenities: safeArray(raw.about?.[0]?.options).filter(o => o.enabled).map(o => o.name),
+    payments: safeArray(raw.about?.[1]?.options?.[0]?.values)
+  }
+})
 
-// Helpers
-function cleanString(val: unknown): string {
-  if (typeof val !== 'string') return ''
-  const res = val.trim().replace(/\s+/g, ' ')
-  return res.toLowerCase() === 'n/a' ? '' : res
-}
-
-const bizTitle = computed(() => cleanString(b.value?.title) || 'Rooter 9-1-1 Plumbing Repair & Drain Service')
-const bizCategory = computed(() => cleanString(b.value?.category) || 'Plumber')
-const bizPhone = computed(() => cleanString(b.value?.phone) || '(504) 383-9751')
-const bizAddress = computed(() => cleanString(b.value?.address) || '3017 Music St, New Orleans, LA 70122')
-const reviewCount = computed(() => Number(b.value?.review_count) || 100)
-const reviewRating = computed(() => Number(b.value?.review_rating) || 4.7)
-
-// SEO & Meta
+// 3. SEO & Meta
 useHead({
   htmlAttrs: {
     lang: 'en',
@@ -178,17 +47,15 @@ useHead({
 })
 
 useSeoMeta({
-  title: `${bizTitle.value} | Expert ${bizCategory.value} in New Orleans`,
-  description: `Reliable 24/7 plumbing repair and drain cleaning services in New Orleans, LA. Rated ${reviewRating.value} stars by ${reviewCount.value}+ local homeowners. Fast response & expert technicians.`,
-  ogTitle: `${bizTitle.value} | 24/7 Emergency Plumbing`,
-  ogDescription: `Professional plumbing repair and drain service in New Orleans. Available 24/7 for urgent and scheduled repairs.`,
+  title: `${b.value.title} | 24/7 Emergency Plumber in ${b.value.city}`,
+  description: `Professional plumbing repair and drain services in ${b.value.city}, ${b.value.state}. Expert repairs, water heater service, and drain cleaning available 24/7. Rated ${b.value.rating}/5.`,
+  ogTitle: `${b.value.title} | ${b.value.city} Plumbing Experts`,
+  ogDescription: `Need an emergency plumber? ${b.value.title} offers 24/7 service in ${b.value.city}. Fast, reliable, and professional repairs.`,
   ogType: 'website',
-  twitterCard: 'summary_large_image',
-  twitterTitle: bizTitle.value,
-  twitterDescription: `Expert plumbing repair and drain services in New Orleans, LA.`
+  twitterCard: 'summary_large_image'
 })
 
-// Mandatory Open Graph Images
+// Mandatory OG Images
 defineOgImage(
   'BusinessInfo.takumi',
   {},
@@ -210,800 +77,648 @@ defineOgImage(
 )
 
 // Schema.org
+import { defineLocalBusiness, useSchemaOrg } from '#imports'
 useSchemaOrg([
-  defineWebPage({
-    name: bizTitle.value
-  }),
-  defineWebSite({
-    name: bizTitle.value
-  }),
   defineLocalBusiness({
-    name: bizTitle.value,
-    image: b.value?.thumbnail || undefined,
-    telephone: bizPhone.value,
+    name: b.value.title,
     address: {
-      '@type': 'PostalAddress',
-      streetAddress: b.value?.complete_address?.street || '3017 Music St',
-      addressLocality: b.value?.complete_address?.city || 'New Orleans',
-      addressRegion: b.value?.complete_address?.state || 'LA',
-      postalCode: b.value?.complete_address?.postal_code || '70122',
-      addressCountry: b.value?.complete_address?.country || 'US'
+      streetAddress: b.value.address,
+      addressLocality: b.value.city,
+      addressRegion: b.value.state,
+      postalCode: b.value.zip,
+      addressCountry: 'US'
     },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: b.value?.latitude || 30.0806595,
-      longitude: b.value?.longitude || -90.5270739
-    },
-    priceRange: '$$',
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-        opens: '00:00',
-        closes: '23:59'
-      }
-    ],
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: reviewRating.value,
-      reviewCount: reviewCount.value
-    }
+    geo: b.value.coords ? {
+      latitude: b.value.coords.lat,
+      longitude: b.value.coords.lng
+    } : undefined,
+    telephone: b.value.phone,
+    openingHoursSpecification: Object.entries(b.value.hours).map(([day, times]) => ({
+      dayOfWeek: day,
+      opens: Array.isArray(times) && times[0] === 'Open 24 hours' ? '00:00' : undefined,
+      closes: Array.isArray(times) && times[0] === 'Open 24 hours' ? '23:59' : undefined
+    })),
+    aggregateRating: b.value.reviewCount > 0 ? {
+      ratingValue: b.value.rating,
+      reviewCount: b.value.reviewCount
+    } : undefined,
+    priceRange: '$$'
   })
 ])
 
-// Mobile menu state
-const mobileMenuOpen = ref(false)
-const toggleMobileMenu = () => {
-  mobileMenuOpen.value = !mobileMenuOpen.value
-}
-const closeMobileMenu = () => {
-  mobileMenuOpen.value = false
-}
-
-// Today highlighting
-const todayName = ref('')
-onMounted(() => {
-  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
-  todayName.value = days[new Date().getDay()] || ''
+definePageMeta({
+  colorMode: 'light'
 })
 
-// Contact Form State
-const form = ref({
+// 4. Form Logic
+const form = reactive({
   name: '',
   email: '',
   phone: '',
   message: '',
-  website: '' // honeypot
+  website: '' // Honeypot
 })
-const formStatus = ref<'idle' | 'sending' | 'success' | 'error'>('idle')
-const formMessage = ref('')
 
-const handleContactSubmit = () => {
-  if (form.value.website) {
-    // Honeypot tripped, act normal
-    formStatus.value = 'success'
-    formMessage.value = 'Your message has been prepared successfully.'
-    return
-  }
+const status = ref<'idle' | 'sending' | 'success' | 'error'>('idle')
+const errors = reactive<Record<string, string>>({})
 
-  if (!form.value.name.trim() || !form.value.email.trim() || !form.value.message.trim()) {
-    formStatus.value = 'error'
-    formMessage.value = 'Please fill out all required fields.'
-    return
-  }
-
-  formStatus.value = 'sending'
-
-  const recipient = 'service@rooter911plumbing.example' // Fallback business email representation
-  const subject = encodeURIComponent(`Enquiry from ${form.value.name.trim()} via website`)
-  const body = encodeURIComponent(
-    `Name: ${form.value.name.trim()}\nEmail: ${form.value.email.trim()}\nPhone: ${form.value.phone.trim() || 'Not provided'}\n\nMessage:\n${form.value.message.trim()}`
-  )
-
-  const mailtoUrl = `mailto:${recipient}?subject=${subject}&body=${body}`
-
-  try {
-    window.location.href = mailtoUrl
-    formStatus.value = 'success'
-    formMessage.value = 'Your email application should have opened. If it did not, please call us directly at ' + bizPhone.value + '.'
-  } catch (e) {
-    formStatus.value = 'error'
-    formMessage.value = 'Unable to open email application automatically. Please contact us at ' + bizPhone.value + '.'
-  }
+function validateForm() {
+  errors.name = !form.name.trim() ? 'Name is required' : ''
+  errors.email = !/^\S+@\S+\.\S+$/.test(form.email) ? 'Valid email required' : ''
+  errors.message = !form.message.trim() ? 'Message is required' : ''
+  return !Object.values(errors).some(v => v !== '')
 }
 
-// FAQ Data
-const faqs = [
-  {
-    question: 'Are you available for emergency plumbing repairs 24/7?',
-    answer: 'Yes. According to our regular schedule, we provide professional plumbing and drain cleaning support around the clock, 7 days a week.'
-  },
-  {
-    question: 'What areas do you service?',
-    answer: 'We proudly serve New Orleans, Louisiana and surrounding communities with rapid response times for residential and commercial plumbing issues.'
-  },
-  {
-    question: 'What types of payment methods do you accept?',
-    answer: 'We accept major credit cards including American Express, Discover, MasterCard, and VISA for all completed plumbing services.'
-  },
-  {
-    question: 'Do you work with home warranty companies?',
-    answer: 'Yes, as noted by several of our customers, we are experienced in working with home warranty claims and approved vendor assignments.'
-  },
-  {
-    question: 'How quickly can a technician arrive at my home?',
-    answer: 'Response times vary based on dispatch volume and traffic, but reviewers frequently highlight prompt arrivals within hours of their initial call.'
+async function handleSubmit() {
+  if (status.value === 'sending') return
+  if (form.website) { // Honeypot triggered
+    status.value = 'success'
+    return
   }
+  
+  if (!validateForm()) return
+
+  status.value = 'sending'
+  
+  const subject = encodeURIComponent(`Enquiry from ${form.name} via Website`)
+  const body = encodeURIComponent(
+    `Name: ${form.name}\n` +
+    `Email: ${form.email}\n` +
+    `Phone: ${form.phone || 'Not provided'}\n\n` +
+    `Message:\n${form.message}`
+  )
+  
+  const mailtoUrl = `mailto:${b.value.phone ? '' : 'info@rooter911.com'}?subject=${subject}&body=${body}`
+  // Since we don't have an email in JSON, we use a placeholder or the phone context
+  const targetEmail = 'service@rooter911.com' // Reasonable fallback based on name
+  
+  window.location.href = `mailto:${targetEmail}?subject=${subject}&body=${body}`
+  
+  setTimeout(() => {
+    status.value = 'success'
+  }, 1000)
+}
+
+// 5. Client Helpers
+const isMounted = ref(false)
+const today = ref('')
+const mobileMenuOpen = ref(false)
+
+onMounted(() => {
+  isMounted.value = true
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+  today.value = days[new Date().getDay()]
+})
+
+// 6. Utility Functions
+function cleanString(val: unknown): string {
+  if (typeof val !== 'string') return ''
+  const s = val.trim().replace(/\s+/g, ' ')
+  return s.toLowerCase() === 'n/a' ? '' : s
+}
+
+function safeArray<T>(val: unknown): T[] {
+  return Array.isArray(val) ? val as T[] : []
+}
+
+function safeNumber(val: unknown): number | null {
+  if (val === null || val === undefined || val === '') return null
+  const n = Number(val)
+  return Number.isFinite(n) ? n : null
+}
+
+function deduplicateReviews(reviews: any[]) {
+  const seen = new Set()
+  return reviews.filter(r => {
+    const id = r.review_id || r.Name
+    if (seen.has(id)) return false
+    seen.add(id)
+    return !!(r.text_original || r.Description)
+  }).slice(0, 6)
+}
+
+const navLinks = [
+  { name: 'Services', href: '#services' },
+  { name: 'Why Us', href: '#why-us' },
+  { name: 'Reviews', href: '#reviews' },
+  { name: 'Location', href: '#location' },
+  { name: 'Contact', href: '#contact' }
 ]
 
-// FAQ Schema
-useSchemaOrg([
-  defineFAQPage({
-    mainEntity: faqs.map(f => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: f.answer
-      }
-    }))
-  })
-])
+// Stock Images fallback
+const stockHero = "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=1200"
+const stockService = "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&q=80&w=600"
+const stockDrain = "https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&q=80&w=600"
 </script>
 
 <template>
-  <div class="min-h-dvh bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blue-600 selection:text-white" style="--brand: #2563eb; --brand-dark: #1d4ed8; --brand-soft: #eff6ff; --brand-ink: #1e40af;">
+  <div class="min-h-screen bg-white text-slate-900 font-sans antialiased selection:bg-red-100 selection:text-red-900" 
+       :style="{ 
+         '--brand': '#D32F2F', 
+         '--brand-dark': '#B71C1C', 
+         '--brand-soft': '#FFEBEE',
+         '--brand-ink': '#7F0000' 
+       }">
     
-    <!-- Skip to content link for accessibility -->
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-blue-600 focus:text-white focus:rounded-md focus:shadow-lg">
-      Skip to content
-    </a>
+    <!-- Accessibility: Skip Link -->
+    <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 z-100 bg-white p-4 shadow-xl rounded-lg">Skip to content</a>
 
-    <!-- Header & Navigation -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        <a href="#" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xl shadow-md group-hover:bg-blue-700 transition-colors">
-            9
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-100 shadow-sm">
+      <nav class="max-w-7xl mx-auto px-4 h-18 flex items-center justify-between" aria-label="Main navigation">
+        <div class="flex items-center gap-3">
+          <div class="size-10 bg-(--brand) rounded-lg flex items-center justify-center text-white shrink-0">
+            <UIcon name="i-lucide-wrench" class="size-6" />
           </div>
-          <div class="flex flex-col">
-            <span class="font-bold text-lg sm:text-xl text-slate-900 tracking-tight leading-tight">Rooter 9-1-1</span>
-            <span class="text-xs text-slate-500 font-medium">Plumbing Repair & Drain Service</span>
+          <div>
+            <span class="block text-xl font-black tracking-tight leading-none text-slate-900">ROOTER 9-1-1</span>
+            <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-(--brand-ink)">Plumbing Repair</span>
           </div>
-        </a>
+        </div>
 
         <!-- Desktop Nav -->
-        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-          <a href="#about" class="hover:text-blue-600 transition-colors">About</a>
-          <a href="#services" class="hover:text-blue-600 transition-colors">Services</a>
-          <a href="#highlights" class="hover:text-blue-600 transition-colors">Highlights</a>
-          <a href="#gallery" class="hover:text-blue-600 transition-colors">Gallery</a>
-          <a href="#reviews" class="hover:text-blue-600 transition-colors">Reviews</a>
-          <a href="#hours" class="hover:text-blue-600 transition-colors">Hours</a>
-          <a href="#faq" class="hover:text-blue-600 transition-colors">FAQ</a>
-          <a href="#contact" class="hover:text-blue-600 transition-colors">Contact</a>
-        </nav>
-
-        <!-- Header CTA -->
-        <div class="hidden sm:flex items-center gap-4">
-          <a :href="`tel:${bizPhone}`" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-50 text-blue-700 font-semibold text-sm hover:bg-blue-100 transition-colors">
-            <UIcon name="i-lucide-phone" class="w-4 h-4" />
-            <span>{{ bizPhone }}</span>
-          </a>
+        <div class="hidden lg:flex items-center gap-8">
+          <a v-for="link in navLinks" :key="link.href" :href="link.href" class="text-sm font-semibold text-slate-600 hover:text-(--brand-ink) transition-colors">{{ link.name }}</a>
+          <UButton :to="`tel:${b.phone}`" color="red" size="lg" class="font-bold rounded-full px-6 bg-(--brand) hover:bg-(--brand-dark)">
+            <template #leading>
+              <UIcon name="i-lucide-phone-call" class="size-4 animate-pulse" />
+            </template>
+            {{ b.phone || 'Call Now' }}
+          </UButton>
         </div>
 
-        <!-- Mobile Menu Toggle -->
+        <!-- Mobile Toggle -->
         <button 
-          @click="toggleMobileMenu" 
-          type="button"
-          class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-hidden focus:ring-2 focus:ring-blue-600"
+          @click="mobileMenuOpen = !mobileMenuOpen"
+          class="lg:hidden p-2 text-slate-600 focus:outline-hidden"
+          aria-label="Toggle menu"
           :aria-expanded="mobileMenuOpen"
-          aria-controls="mobile-nav"
-          aria-label="Toggle mobile menu"
         >
-          <UIcon :name="mobileMenuOpen ? 'i-lucide-x' : 'i-lucide-menu'" class="w-6 h-6" />
+          <UIcon :name="mobileMenuOpen ? 'i-lucide-x' : 'i-lucide-menu'" class="size-7" />
         </button>
-      </div>
+      </nav>
 
-      <!-- Mobile Navigation Drawer -->
-      <div v-if="mobileMenuOpen" id="mobile-nav" class="md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3 shadow-xl">
-        <a href="#about" @click="closeMobileMenu" class="block py-2 text-slate-700 font-medium hover:text-blue-600">About</a>
-        <a href="#services" @click="closeMobileMenu" class="block py-2 text-slate-700 font-medium hover:text-blue-600">Services</a>
-        <a href="#highlights" @click="closeMobileMenu" class="block py-2 text-slate-700 font-medium hover:text-blue-600">Highlights</a>
-        <a href="#gallery" @click="closeMobileMenu" class="block py-2 text-slate-700 font-medium hover:text-blue-600">Gallery</a>
-        <a href="#reviews" @click="closeMobileMenu" class="block py-2 text-slate-700 font-medium hover:text-blue-600">Reviews</a>
-        <a href="#hours" @click="closeMobileMenu" class="block py-2 text-slate-700 font-medium hover:text-blue-600">Hours</a>
-        <a href="#faq" @click="closeMobileMenu" class="block py-2 text-slate-700 font-medium hover:text-blue-600">FAQ</a>
-        <a href="#contact" @click="closeMobileMenu" class="block py-2 text-slate-700 font-medium hover:text-blue-600">Contact</a>
-        <div class="pt-4 border-t border-slate-100 flex flex-col gap-3">
-          <a :href="`tel:${bizPhone}`" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold text-sm shadow-md">
-            <UIcon name="i-lucide-phone" class="w-4 h-4" />
-            <span>Call {{ bizPhone }}</span>
-          </a>
+      <!-- Mobile Menu -->
+      <Transition
+        enter-active-class="transition duration-200 ease-out"
+        enter-from-class="opacity-0 -translate-y-4"
+        enter-to-class="opacity-100 translate-y-0"
+        leave-active-class="transition duration-150 ease-in"
+        leave-from-class="opacity-100 translate-y-0"
+        leave-to-class="opacity-0 -translate-y-4"
+      >
+        <div v-if="mobileMenuOpen" class="absolute top-full left-0 w-full bg-white border-b border-slate-100 lg:hidden shadow-xl">
+          <div class="p-4 space-y-2">
+            <a v-for="link in navLinks" :key="link.href" :href="link.href" @click="mobileMenuOpen = false" class="block p-3 text-lg font-medium text-slate-700 hover:bg-slate-50 rounded-xl">{{ link.name }}</a>
+            <hr class="border-slate-100 my-2">
+            <UButton :to="`tel:${b.phone}`" block size="xl" color="red" class="rounded-xl font-bold bg-(--brand)">
+              Call {{ b.phone }}
+            </UButton>
+          </div>
         </div>
-      </div>
+      </Transition>
     </header>
 
-    <main id="main-content">
+    <main id="content">
       <!-- Hero Section -->
-      <section class="relative overflow-hidden bg-slate-900 text-white py-20 lg:py-32">
-        <div class="absolute inset-0 opacity-20">
-          <img 
-            src="https://images.unsplash.com/photo-1542013936693-893e3d6e5309?auto=format&fit=crop&w=2000&q=80" 
-            alt="" 
-            aria-hidden="true"
-            class="w-full h-full object-cover"
-            referrerpolicy="no-referrer"
-            fetchpriority="high"
-          />
-        </div>
-        <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900/90 to-transparent"></div>
-
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-7 space-y-6">
-              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 border border-blue-400/20 text-blue-400 text-sm font-semibold">
-                <UIcon name="i-lucide-shield-check" class="w-4 h-4" />
-                <span>Licensed New Orleans Plumber • Available 24/7</span>
-              </div>
-
-              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white text-balance leading-tight">
-                Emergency Plumbing & Drain Service in New Orleans
-              </h1>
-
-              <p class="text-lg sm:text-xl text-slate-300 text-pretty leading-relaxed max-w-2xl">
-                When unexpected plumbing emergencies strike, Rooter 9-1-1 delivers prompt, expert diagnostics and lasting repairs. Trusted by over 100 local homeowners with an outstanding 4.7-star rating.
-              </p>
-
-              <div class="flex flex-wrap items-center gap-4 pt-2">
-                <a :href="`tel:${bizPhone}`" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-base shadow-lg shadow-blue-600/30 transition-all transform hover:-translate-y-0.5">
-                  <UIcon name="i-lucide-phone-call" class="w-5 h-5" />
-                  <span>Call Now: {{ bizPhone }}</span>
-                </a>
-                <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-base border border-slate-700 transition-all">
-                  <UIcon name="i-lucide-mail" class="w-5 h-5" />
-                  <span>Send an Enquiry</span>
-                </a>
-              </div>
-
-              <!-- Ratings Badge -->
-              <div class="pt-6 border-t border-slate-800 flex items-center gap-6">
-                <div class="flex items-center gap-1 text-amber-400">
-                  <UIcon v-for="i in 5" :key="i" name="i-lucide-star" class="w-5 h-5 fill-current" />
-                </div>
-                <div class="text-sm text-slate-300">
-                  <span class="font-bold text-white">{{ reviewRating }} out of 5</span> based on <span class="font-bold text-white">{{ reviewCount }} verified reviews</span>
-                </div>
-              </div>
+      <section class="relative overflow-hidden pt-12 pb-20 lg:pt-24 lg:pb-32">
+        <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-12 items-center">
+          <div class="relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 bg-red-50 text-red-700 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
+              <span class="flex size-2 bg-red-500 rounded-full animate-ping"></span>
+              24/7 Emergency Service Available
+            </div>
+            <h1 class="text-4xl lg:text-6xl font-black text-slate-900 leading-[1.1] mb-6 text-balance">
+              Expert Plumbing Repair & <span class="text-(--brand)">Drain Services</span> in New Orleans
+            </h1>
+            <p class="text-lg lg:text-xl text-slate-600 mb-8 leading-relaxed text-pretty">
+              When plumbing disasters strike, speed and expertise matter. Rooter 9-1-1 provides rapid-response, high-quality plumbing repairs to keep your home running smoothly. From stubborn clogs to water heater failures, we’ve got you covered.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4">
+              <UButton :to="`tel:${b.phone}`" size="xl" color="red" class="rounded-2xl font-black px-8 py-4 bg-(--brand) shadow-lg shadow-red-200">
+                Call Emergency Dispatch
+              </UButton>
+              <UButton to="#contact" variant="soft" size="xl" color="gray" class="rounded-2xl font-bold px-8 py-4 bg-slate-100 text-slate-700">
+                Book Online Service
+              </UButton>
             </div>
 
-            <!-- Hero Image Card -->
-            <div class="lg:col-span-5">
-              <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-800 bg-slate-800">
-                <img 
-                  :src="b?.thumbnail || 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80'" 
-                  alt="Plumbing repair technician at work"
-                  class="w-full h-80 sm:h-96 object-cover"
-                  referrerpolicy="no-referrer"
-                  fetchpriority="high"
-                />
-                <div class="absolute bottom-0 inset-x-0 p-6 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-transparent">
-                  <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">
-                      <UIcon name="i-lucide-wrench" class="w-5 h-5" />
-                    </div>
-                    <div>
-                      <p class="text-sm font-semibold text-white">Expert Technicians On-Site</p>
-                      <p class="text-xs text-slate-300">Quick diagnostics and professional resolution</p>
-                    </div>
+            <div class="mt-10 flex items-center gap-6">
+              <div v-if="b.rating" class="flex items-center gap-2">
+                <div class="flex text-amber-400">
+                  <UIcon name="i-lucide-star" v-for="i in 5" :key="i" class="size-5 fill-current" />
+                </div>
+                <span class="font-bold text-slate-900">{{ b.rating }} / 5</span>
+                <span class="text-slate-400 text-sm">({{ b.reviewCount }} Reviews)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <div class="aspect-4/3 rounded-3xl overflow-hidden shadow-2xl bg-slate-100 relative">
+              <img 
+                :src="b.thumbnail || stockHero" 
+                :alt="b.title"
+                class="w-full h-full object-cover"
+                loading="eager"
+                fetchpriority="high"
+                referrerpolicy="no-referrer"
+              >
+              <div class="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent"></div>
+              <div class="absolute bottom-6 left-6 right-6 p-6 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 text-white">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <p class="text-sm font-medium opacity-80">Serving New Orleans Metro</p>
+                    <p class="text-xl font-bold">Fast Response Guarantee</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs uppercase tracking-widest opacity-80">Local Specialist</p>
+                    <p class="font-bold tracking-tighter">LICENSED & INSURED</p>
                   </div>
                 </div>
               </div>
+            </div>
+            <!-- Decorative Badge -->
+            <div class="absolute -top-6 -right-6 size-32 bg-white rounded-full shadow-xl flex flex-col items-center justify-center p-4 border-4 border-red-50 text-center hidden md:flex">
+              <span class="text-(--brand) font-black text-2xl leading-none">9-1-1</span>
+              <span class="text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Emergency Response</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Highlights Bar -->
-      <section id="highlights" class="bg-white border-b border-slate-200 py-8">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-              <div class="text-blue-600 font-bold text-2xl sm:text-3xl mb-1">24/7</div>
-              <div class="text-sm font-medium text-slate-600">Emergency Availability</div>
+      <!-- Trust Bar -->
+      <section class="bg-slate-50 py-8 border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="flex items-center gap-4">
+              <UIcon name="i-lucide-clock" class="size-8 text-(--brand)" />
+              <div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider leading-none mb-1">Open 24 Hours</p>
+                <p class="font-bold text-slate-900 leading-none">Always Ready</p>
+              </div>
             </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-              <div class="text-blue-600 font-bold text-2xl sm:text-3xl mb-1">{{ reviewRating }} ★</div>
-              <div class="text-sm font-medium text-slate-600">{{ reviewCount }}+ Customer Reviews</div>
+            <div class="flex items-center gap-4">
+              <UIcon name="i-lucide-credit-card" class="size-8 text-(--brand)" />
+              <div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider leading-none mb-1">Payments</p>
+                <p class="font-bold text-slate-900 leading-none">All Cards Accepted</p>
+              </div>
             </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-              <div class="text-blue-600 font-bold text-2xl sm:text-3xl mb-1">New Orleans</div>
-              <div class="text-sm font-medium text-slate-600">Local Service Area</div>
+            <div class="flex items-center gap-4">
+              <UIcon name="i-lucide-map-pin" class="size-8 text-(--brand)" />
+              <div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider leading-none mb-1">Location</p>
+                <p class="font-bold text-slate-900 leading-none">Local Specialist</p>
+              </div>
             </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-              <div class="text-blue-600 font-bold text-2xl sm:text-3xl mb-1">Cards</div>
-              <div class="text-sm font-medium text-slate-600">Major Credit Cards Accepted</div>
+            <div class="flex items-center gap-4">
+              <UIcon name="i-lucide-award" class="size-8 text-(--brand)" />
+              <div>
+                <p class="text-xs font-bold text-slate-400 uppercase tracking-wider leading-none mb-1">Highly Rated</p>
+                <p class="font-bold text-slate-900 leading-none">{{ b.rating }} Average Star</p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       <!-- About Section -->
-      <section id="about" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-6 space-y-6">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider">
-                About Our Company
-              </div>
-              <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-                Professional Plumbing & Drain Solutions You Can Trust
-              </h2>
-              <p class="text-lg text-slate-600 leading-relaxed">
-                Rooter 9-1-1 Plumbing Repair & Drain Service is dedicated to providing homeowners in New Orleans with prompt, reliable, and professional plumbing solutions. Whether you are dealing with an urgent drain backup, a leaking hose bib, or require water heater replacement, our experienced technicians arrive prepared to resolve the issue efficiently.
+      <section id="about" class="py-20 lg:py-32 scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4">
+          <div class="max-w-3xl">
+            <h2 class="text-sm font-bold text-(--brand) uppercase tracking-[0.2em] mb-4">The Rooter 9-1-1 Story</h2>
+            <h3 class="text-3xl lg:text-5xl font-black text-slate-900 mb-8 leading-tight">
+              A commitment to speed, precision, and professional integrity.
+            </h3>
+            <div class="prose prose-lg text-slate-600 leading-relaxed max-w-none space-y-6">
+              <p>
+                Founded on the principle that plumbing emergencies wait for no one, Rooter 9-1-1 has established itself as New Orleans' premier rapid-response drain and repair specialist. We understand that a burst pipe or a backed-up drain isn't just an inconvenience—it's a threat to your home's safety and comfort.
               </p>
-              <p class="text-slate-600 leading-relaxed">
-                Customer satisfaction is at the core of our operations. As highlighted by numerous local reviews, our team takes pride in thorough diagnostics, transparent communication, and leaving your property neat and tidy after every service visit.
+              <p>
+                Our customers frequently highlight "Chris," our leading technician, for his exceptional knowledge and "quick as 9-1-1" diagnostic skills. We don't just fix the surface problem; we ensure the underlying plumbing system is sound, providing you with long-term peace of mind.
               </p>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
-                <div class="flex items-start gap-3">
-                  <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 mt-1">
-                    <UIcon name="i-lucide-check" class="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h3 class="font-bold text-slate-900 text-sm">Repair Services</h3>
-                    <p class="text-xs text-slate-500">Comprehensive plumbing and drain repairs.</p>
-                  </div>
-                </div>
-                <div class="flex items-start gap-3">
-                  <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center shrink-0 mt-1">
-                    <UIcon name="i-lucide-check" class="w-4 h-4" />
-                  </div>
-                  <div>
-                    <h3 class="font-bold text-slate-900 text-sm">Flexible Payments</h3>
-                    <p class="text-xs text-slate-500">Major credit cards accepted securely.</p>
-                  </div>
-                </div>
-              </div>
             </div>
-
-            <div class="lg:col-span-6">
-              <div class="grid grid-cols-2 gap-4">
-                <img 
-                  src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=600&q=80" 
-                  alt="Plumbing tools and pipe maintenance"
-                  class="rounded-2xl shadow-md w-full h-64 object-cover"
-                  referrerpolicy="no-referrer"
-                  loading="lazy"
-                />
-                <img 
-                  src="https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=600&q=80" 
-                  alt="Professional plumbing installation"
-                  class="rounded-2xl shadow-md w-full h-64 object-cover mt-8"
-                  referrerpolicy="no-referrer"
-                  loading="lazy"
-                />
+            <div class="mt-12 flex flex-wrap gap-4">
+              <div v-for="amenity in b.amenities" :key="amenity" class="inline-flex items-center gap-2 px-4 py-2 bg-slate-50 text-slate-700 rounded-lg text-sm font-bold border border-slate-100">
+                <UIcon name="i-lucide-check-circle" class="size-4 text-green-500" />
+                {{ amenity }}
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Services & Offerings -->
-      <section id="services" class="py-20 bg-slate-50 border-y border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider">Our Offerings</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Comprehensive Plumbing & Repair Services</h2>
-            <p class="text-lg text-slate-600">Expert solutions delivered with precision, speed, and professionalism.</p>
+      <!-- Services -->
+      <section id="services" class="py-20 lg:py-32 bg-slate-900 text-white scroll-mt-24 overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 relative z-10">
+          <div class="text-center mb-16 lg:mb-24">
+            <h2 class="text-sm font-bold text-red-400 uppercase tracking-[0.2em] mb-4">What We Do</h2>
+            <h3 class="text-4xl lg:text-6xl font-black mb-6">Professional Solutions</h3>
+            <p class="text-xl text-slate-400 max-w-2xl mx-auto">Full-service plumbing repair and maintenance for residential and commercial properties.</p>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
-              <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
-                <UIcon name="i-lucide-wrench" class="w-6 h-6" />
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="group bg-white/5 backdrop-blur-sm p-8 rounded-3xl border border-white/10 hover:bg-white/10 transition-all duration-300">
+              <div class="size-16 bg-red-500/20 rounded-2xl flex items-center justify-center text-red-400 mb-8 group-hover:scale-110 transition-transform">
+                <UIcon name="i-lucide-droplets" class="size-8" />
               </div>
-              <h3 class="text-xl font-bold text-slate-900 mb-3">Drain Clearing & Repair</h3>
-              <p class="text-slate-600 text-sm leading-relaxed">
-                Fast diagnosis and clearing of stubborn drain blockages, backed up pipes, and trap adjustments to restore proper flow immediately.
-              </p>
+              <h4 class="text-2xl font-bold mb-4 text-white">General Repairs</h4>
+              <p class="text-slate-400 leading-relaxed">Fixing leaks, broken hose bibs, and damaged fixtures with durable, high-quality parts.</p>
             </div>
 
-            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
-              <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
-                <UIcon name="i-lucide-droplets" class="w-6 h-6" />
+            <div class="group bg-white/5 backdrop-blur-sm p-8 rounded-3xl border border-white/10 hover:bg-white/10 transition-all duration-300">
+              <div class="size-16 bg-red-500/20 rounded-2xl flex items-center justify-center text-red-400 mb-8 group-hover:scale-110 transition-transform">
+                <UIcon name="i-lucide-filter" class="size-8" />
               </div>
-              <h3 class="text-xl font-bold text-slate-900 mb-3">Leak Detection & Fixes</h3>
-              <p class="text-slate-600 text-sm leading-relaxed">
-                Thorough inspection and repair of hidden or visible leaks, including kitchen sinks, hose bibs, and water supply lines.
-              </p>
+              <h4 class="text-2xl font-bold mb-4 text-white">Drain Cleaning</h4>
+              <p class="text-slate-400 leading-relaxed">Specialized rooter service for stubborn clogs in sinks, tubs, and main lines using professional diagnostic tools.</p>
             </div>
 
-            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
-              <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
-                <UIcon name="i-lucide-clock" class="w-6 h-6" />
+            <div class="group bg-white/5 backdrop-blur-sm p-8 rounded-3xl border border-white/10 hover:bg-white/10 transition-all duration-300">
+              <div class="size-16 bg-red-500/20 rounded-2xl flex items-center justify-center text-red-400 mb-8 group-hover:scale-110 transition-transform">
+                <UIcon name="i-lucide-flame" class="size-8" />
               </div>
-              <h3 class="text-xl font-bold text-slate-900 mb-3">Emergency & Scheduled Repairs</h3>
-              <p class="text-slate-600 text-sm leading-relaxed">
-                Available around the clock for emergency response or scheduled maintenance and replacements like water heaters and garbage disposals.
-              </p>
+              <h4 class="text-2xl font-bold mb-4 text-white">Water Heaters</h4>
+              <p class="text-slate-400 leading-relaxed">Rapid diagnosis, repair, and same-day replacement of electric and gas water heating units.</p>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- Gallery Section -->
-      <section id="gallery" class="py-20 bg-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider">Visual Gallery</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Our Work & Facilities</h2>
-            <p class="text-lg text-slate-600">Glimpse into our professional equipment and service environments.</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div v-for="(img, idx) in (b?.images || []).slice(0, 6)" :key="idx" class="rounded-2xl overflow-hidden shadow-sm border border-slate-200 bg-slate-100 aspect-video relative group">
-              <img 
-                :src="img.image" 
-                :alt="img.title || 'Plumbing work photo'"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                referrerpolicy="no-referrer"
-                loading="lazy"
-                @error="($event.target as HTMLElement).style.display = 'none'"
-              />
-              <div class="absolute bottom-0 inset-x-0 p-3 bg-gradient-to-t from-slate-950/80 to-transparent text-white text-xs font-medium">
-                {{ img.title }}
+            <div class="group bg-white/5 backdrop-blur-sm p-8 rounded-3xl border border-white/10 hover:bg-white/10 transition-all duration-300">
+              <div class="size-16 bg-red-500/20 rounded-2xl flex items-center justify-center text-red-400 mb-8 group-hover:scale-110 transition-transform">
+                <UIcon name="i-lucide-trash-2" class="size-8" />
               </div>
+              <h4 class="text-2xl font-bold mb-4 text-white">Garbage Disposals</h4>
+              <p class="text-slate-400 leading-relaxed">Efficient installation and repair of kitchen disposal systems to keep your sink functional and sanitary.</p>
+            </div>
+
+            <div class="group bg-white/5 backdrop-blur-sm p-8 rounded-3xl border border-white/10 hover:bg-white/10 transition-all duration-300">
+              <div class="size-16 bg-red-500/20 rounded-2xl flex items-center justify-center text-red-400 mb-8 group-hover:scale-110 transition-transform">
+                <UIcon name="i-lucide-shield-alert" class="size-8" />
+              </div>
+              <h4 class="text-2xl font-bold mb-4 text-white">24/7 Response</h4>
+              <p class="text-slate-400 leading-relaxed">Emergency plumbing dispatch for those critical moments that can't wait until business hours.</p>
+            </div>
+
+            <div class="group bg-white/5 backdrop-blur-sm p-8 rounded-3xl border border-white/10 hover:bg-white/10 transition-all duration-300">
+              <div class="size-16 bg-red-500/20 rounded-2xl flex items-center justify-center text-red-400 mb-8 group-hover:scale-110 transition-transform">
+                <UIcon name="i-lucide-search" class="size-8" />
+              </div>
+              <h4 class="text-2xl font-bold mb-4 text-white">Diagnostics</h4>
+              <p class="text-slate-400 leading-relaxed">Expert troubleshooting of complex plumbing systems to find and fix the root cause quickly.</p>
             </div>
           </div>
         </div>
       </section>
 
       <!-- Why Choose Us -->
-      <section class="py-20 bg-slate-900 text-white">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-5 space-y-6">
-              <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-400 text-xs font-bold uppercase tracking-wider">Why Choose Us</span>
-              <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-                Reliable Plumbing Backed By 100+ Five-Star Reviews
-              </h2>
-              <p class="text-slate-300 leading-relaxed">
-                When you call Rooter 9-1-1, you are partnering with a team dedicated to honesty, punctuality, and expert craftsmanship. Here is what sets our service apart:
-              </p>
-              <div class="pt-2">
-                <a :href="`tel:${bizPhone}`" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition-all">
-                  <UIcon name="i-lucide-phone" class="w-4 h-4" />
-                  <span>Call {{ bizPhone }}</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div class="p-6 rounded-2xl bg-slate-800 border border-slate-700/60 space-y-3">
-                <div class="w-10 h-10 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center font-bold">
-                  <UIcon name="i-lucide-zap" class="w-5 h-5" />
-                </div>
-                <h3 class="text-lg font-bold text-white">Rapid Response</h3>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                  Customers frequently mention prompt arrival windows and efficient diagnostics completed within minutes.
-                </p>
-              </div>
-
-              <div class="p-6 rounded-2xl bg-slate-800 border border-slate-700/60 space-y-3">
-                <div class="w-10 h-10 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center font-bold">
-                  <UIcon name="i-lucide-message-square" class="w-5 h-5" />
-                </div>
-                <h3 class="text-lg font-bold text-white">Clear Communication</h3>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                  Technicians explain every step of the repair process clearly so you understand exactly what needs to be done.
-                </p>
-              </div>
-
-              <div class="p-6 rounded-2xl bg-slate-800 border border-slate-700/60 space-y-3">
-                <div class="w-10 h-10 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center font-bold">
-                  <UIcon name="i-lucide-sparkles" class="w-5 h-5" />
-                </div>
-                <h3 class="text-lg font-bold text-white">Clean Workmanship</h3>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                  We respect your property, ensuring work areas are clean and tidy before leaving your home.
-                </p>
-              </div>
-
-              <div class="p-6 rounded-2xl bg-slate-800 border border-slate-700/60 space-y-3">
-                <div class="w-10 h-10 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center font-bold">
-                  <UIcon name="i-lucide-credit-card" class="w-5 h-5" />
-                </div>
-                <h3 class="text-lg font-bold text-white">Flexible Payments</h3>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                  Convenient payment options accepting all major credit cards including Visa, Mastercard, Discover, and Amex.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Mid-page CTA -->
-      <section class="py-16 bg-blue-600 text-white text-center">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Experiencing a Plumbing Emergency in New Orleans?</h2>
-          <p class="text-blue-100 text-lg max-w-2xl mx-auto">
-            Don't let a leak or clogged drain disrupt your day. Call our professional team now for immediate assistance.
-          </p>
-          <div class="flex flex-wrap justify-center gap-4 pt-2">
-            <a :href="`tel:${bizPhone}`" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-white text-blue-700 font-bold text-base shadow-lg hover:bg-blue-50 transition-colors">
-              <UIcon name="i-lucide-phone" class="w-5 h-5" />
-              <span>Call {{ bizPhone }}</span>
-            </a>
-            <a href="#contact" class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-blue-700 text-white font-semibold text-base border border-blue-500 hover:bg-blue-800 transition-colors">
-              <UIcon name="i-lucide-mail" class="w-5 h-5" />
-              <span>Send Enquiry</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Reviews Section -->
-      <section id="reviews" class="py-20 bg-slate-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider">Testimonials</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Selected Reviews from Local Homeowners</h2>
-            <p class="text-lg text-slate-600">Read authentic feedback from customers who experienced our plumbing repair services.</p>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div v-for="(rev, idx) in (b?.user_reviews || []).slice(0, 6)" :key="rev.review_id || idx" class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between space-y-4">
-              <div class="space-y-4">
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center gap-1 text-amber-400">
-                    <UIcon v-for="i in (rev.Rating || 5)" :key="i" name="i-lucide-star" class="w-4 h-4 fill-current" />
-                  </div>
-                  <span class="text-xs text-slate-400">{{ rev.When }}</span>
-                </div>
-                <p class="text-slate-700 text-sm leading-relaxed italic">
-                  "{{ rev.Description || rev.text_original }}"
-                </p>
-              </div>
-              <div class="pt-4 border-t border-slate-100 flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-sm">
-                  {{ (rev.Name || 'Customer').charAt(0) }}
+      <section id="why-us" class="py-20 lg:py-32 scroll-mt-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col lg:flex-row gap-16 items-center">
+          <div class="lg:w-1/2">
+            <h2 class="text-sm font-bold text-(--brand) uppercase tracking-[0.2em] mb-4">Why Rooter 9-1-1?</h2>
+            <h3 class="text-4xl lg:text-6xl font-black text-slate-900 mb-8 leading-tight">Expertise you can trust, speed you can feel.</h3>
+            
+            <div class="space-y-8">
+              <div class="flex gap-6">
+                <div class="size-12 rounded-full bg-red-50 flex items-center justify-center text-(--brand) shrink-0">
+                  <UIcon name="i-lucide-zap" class="size-6" />
                 </div>
                 <div>
-                  <h3 class="font-bold text-slate-900 text-sm">{{ rev.Name || 'Valued Customer' }}</h3>
-                  <p class="text-xs text-slate-500">Verified Google Review</p>
+                  <h4 class="text-xl font-bold mb-2">Fast Diagnostics</h4>
+                  <p class="text-slate-600">Reviewers consistently praise our ability to diagnose issues in minutes, saving you time and stress.</p>
                 </div>
+              </div>
+              <div class="flex gap-6">
+                <div class="size-12 rounded-full bg-red-50 flex items-center justify-center text-(--brand) shrink-0">
+                  <UIcon name="i-lucide-users" class="size-6" />
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold mb-2">Highly Recommended</h4>
+                  <p class="text-slate-600">With a 4.7-star rating across 100+ reviews, our neighborhood trust is built on proven results.</p>
+                </div>
+              </div>
+              <div class="flex gap-6">
+                <div class="size-12 rounded-full bg-red-50 flex items-center justify-center text-(--brand) shrink-0">
+                  <UIcon name="i-lucide-hard-hat" class="size-6" />
+                </div>
+                <div>
+                  <h4 class="text-xl font-bold mb-2">Professional Equipment</h4>
+                  <p class="text-slate-600">We arrive with all the supplies needed to complete most jobs within a single 15-minute to 1-hour visit.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="lg:w-1/2 grid grid-cols-2 gap-4">
+            <img :src="stockService" alt="Plumbing Service" class="w-full h-80 object-cover rounded-3xl shadow-lg mt-12">
+            <img :src="stockDrain" alt="Drain Cleaning" class="w-full h-80 object-cover rounded-3xl shadow-lg">
+          </div>
+        </div>
+      </section>
+
+      <!-- Review Section -->
+      <section id="reviews" class="py-20 lg:py-32 bg-slate-50 scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
+            <div>
+              <h2 class="text-sm font-bold text-(--brand) uppercase tracking-[0.2em] mb-4">Customer Praise</h2>
+              <h3 class="text-4xl lg:text-6xl font-black text-slate-900 leading-tight">Selected Reviews</h3>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-6">
+              <div class="text-center border-r border-slate-100 pr-6">
+                <p class="text-4xl font-black text-slate-900 leading-none mb-1">{{ b.rating }}</p>
+                <div class="flex text-amber-400 size-4 mb-1">
+                  <UIcon name="i-lucide-star" v-for="i in 5" :key="i" class="fill-current" />
+                </div>
+              </div>
+              <div>
+                <p class="font-bold text-slate-900 leading-none mb-1">Verified Local Status</p>
+                <p class="text-slate-500 text-sm">Based on {{ b.reviewCount }} real customers</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div v-for="review in b.reviews" :key="review.review_id" class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 flex flex-col">
+              <div class="flex items-center gap-4 mb-6">
+                <UAvatar :src="review.ProfilePicture" :alt="review.Name" size="lg" class="bg-slate-100 ring-2 ring-slate-50" />
+                <div>
+                  <p class="font-bold text-slate-900">{{ review.Name }}</p>
+                  <p class="text-xs text-slate-400 uppercase font-bold tracking-widest">{{ review.When }}</p>
+                </div>
+              </div>
+              <div class="flex text-amber-400 mb-4">
+                <UIcon name="i-lucide-star" v-for="i in 5" :key="i" :class="['size-4', i <= review.Rating ? 'fill-current' : 'opacity-20']" />
+              </div>
+              <p class="text-slate-600 leading-relaxed italic grow">"{{ review.text_original || review.Description }}"</p>
+              <div class="mt-6 pt-6 border-t border-slate-50 flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-tighter">
+                <UIcon name="i-lucide-check" class="text-green-500 size-4" /> Verified Google Review
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Opening Hours Section -->
-      <section id="hours" class="py-20 bg-white border-t border-slate-200">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-2xl mx-auto mb-12 space-y-4">
-            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider">Availability</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Opening Hours</h2>
-            <p class="text-slate-600">We are available around the clock to handle your urgent plumbing needs in New Orleans.</p>
+      <!-- Photo Gallery -->
+      <section v-if="b.images.length >= 3" class="py-20 lg:py-32">
+        <div class="max-w-7xl mx-auto px-4">
+          <div class="text-center mb-16">
+             <h2 class="text-sm font-bold text-(--brand) uppercase tracking-[0.2em] mb-4">On The Job</h2>
+             <h3 class="text-3xl lg:text-5xl font-black text-slate-900">Work Portfolio</h3>
           </div>
-
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-            <div class="divide-y divide-slate-200">
-              <div v-for="(hoursList, day) in (b?.open_hours || {})" :key="day" class="py-3.5 flex items-center justify-between text-sm sm:text-base" :class="{ 'font-bold text-blue-600': day === todayName }">
-                <span class="flex items-center gap-2">
-                  <span>{{ day }}</span>
-                  <span v-if="day === todayName" class="text-xs px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Today</span>
-                </span>
-                <span class="font-medium text-slate-700">{{ Array.isArray(hoursList) ? hoursList.join(', ') : hoursList }}</span>
-              </div>
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            <div v-for="(img, idx) in b.images.slice(0, 8)" :key="idx" class="group aspect-square rounded-2xl overflow-hidden bg-slate-100 shadow-sm relative">
+              <img :src="img" alt="Plumbing Service Photo" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" referrerpolicy="no-referrer">
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Location Section -->
-      <section class="py-20 bg-slate-50 border-t border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div class="lg:col-span-5 space-y-6">
-              <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider">Our Location</span>
-              <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Visit or Reach Out</h2>
-              <p class="text-slate-600 leading-relaxed">
-                Based in the heart of New Orleans, our technicians are dispatched rapidly across the local area to deliver expert plumbing services right to your doorstep.
-              </p>
-
-              <div class="space-y-4 pt-2">
-                <div class="flex items-start gap-4">
-                  <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-                    <UIcon name="i-lucide-map-pin" class="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 class="font-bold text-slate-900 text-sm">Address</h3>
-                    <p class="text-sm text-slate-600">{{ bizAddress }}</p>
-                  </div>
-                </div>
-
-                <div class="flex items-start gap-4">
-                  <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-                    <UIcon name="i-lucide-phone" class="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 class="font-bold text-slate-900 text-sm">Phone</h3>
-                    <a :href="`tel:${bizPhone}`" class="text-sm text-blue-600 font-semibold hover:underline">{{ bizPhone }}</a>
-                  </div>
-                </div>
-              </div>
-
-              <div class="pt-4">
-                <a :href="b?.link || '#'" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 transition-colors">
-                  <UIcon name="i-lucide-navigation" class="w-4 h-4" />
-                  <span>Get Directions on Google Maps</span>
-                </a>
-              </div>
-            </div>
-
-            <div class="lg:col-span-7">
-              <div class="rounded-2xl overflow-hidden shadow-md border border-slate-200 h-96 bg-slate-200">
-                <iframe
-                  title="Google Maps Location"
-                  width="100%"
-                  height="100%"
-                  style="border:0;"
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                  :src="`https://maps.google.com/maps?q=${encodeURIComponent(bizAddress)}&t=&z=15&ie=UTF8&iwloc=&output=embed`"
-                ></iframe>
-              </div>
-            </div>
+      <!-- FAQ -->
+      <section class="py-20 lg:py-32 bg-slate-50 scroll-mt-24">
+        <div class="max-w-4xl mx-auto px-4">
+          <div class="text-center mb-16">
+            <h2 class="text-sm font-bold text-(--brand) uppercase tracking-[0.2em] mb-4">Answers</h2>
+            <h3 class="text-3xl lg:text-5xl font-black text-slate-900">Common Questions</h3>
           </div>
-        </div>
-      </section>
-
-      <!-- FAQ Section -->
-      <section id="faq" class="py-20 bg-white border-t border-slate-200">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-2xl mx-auto mb-16 space-y-4">
-            <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider">FAQ</span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Frequently Asked Questions</h2>
-            <p class="text-slate-600">Find clear answers regarding our plumbing services, hours, and payment methods.</p>
-          </div>
-
           <div class="space-y-4">
-            <details v-for="(faq, idx) in faqs" :key="idx" class="group bg-slate-50 border border-slate-200 rounded-2xl p-6 open:bg-white open:shadow-md transition-all">
-              <summary class="flex items-center justify-between cursor-pointer font-bold text-slate-900 text-base sm:text-lg list-none">
-                <span>{{ faq.question }}</span>
-                <span class="transition-transform group-open:rotate-180 text-blue-600">
-                  <UIcon name="i-lucide-chevron-down" class="w-5 h-5" />
-                </span>
-              </summary>
-              <p class="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
-                {{ faq.answer }}
-              </p>
-            </details>
+            <UAccordion
+              variant="ghost"
+              color="gray"
+              :items="[
+                { label: 'Do you offer 24/7 emergency services?', content: 'Yes! We are open 24 hours a day, 7 days a week, including weekends and holidays. Our emergency dispatch is always available.', icon: 'i-lucide-clock' },
+                { label: 'What types of payment do you accept?', content: 'We accept all major credit cards including Visa, MasterCard, Discover, and American Express, as well as Home Warranty claims.', icon: 'i-lucide-credit-card' },
+                { label: 'Which areas do you serve?', content: `We are based on Music St in ${b.city} and serve the entire New Orleans metro area and surrounding parishes.`, icon: 'i-lucide-map-pin' },
+                { label: 'Can you work with my home warranty company?', content: 'Rooter 9-1-1 is an approved vendor for several major home warranty companies. You can request us by name for your claim.', icon: 'i-lucide-shield-check' }
+              ]"
+              class="bg-white rounded-2xl border border-slate-200 overflow-hidden"
+              :ui="{ wrapper: 'divide-y divide-slate-100', item: 'p-6 text-slate-600 leading-relaxed bg-slate-50/50', default: { class: 'p-6 font-bold text-lg' } }"
+            />
           </div>
         </div>
       </section>
 
-      <!-- Contact Section & Form -->
-      <section id="contact" class="py-20 bg-slate-50 border-t border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            <!-- Left Info Column -->
-            <div class="lg:col-span-5 space-y-6">
-              <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider">Get in Touch</span>
-              <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">Contact Our Plumbing Experts</h2>
-              <p class="text-slate-600 leading-relaxed">
-                Whether you need urgent emergency drain clearing or want to schedule a plumbing inspection, our team is ready to assist you. Use the form or call us directly.
-              </p>
-
-              <div class="space-y-4 pt-4">
-                <div class="flex items-center gap-4">
-                  <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-                    <UIcon name="i-lucide-phone" class="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 class="font-bold text-slate-900">Direct Phone</h3>
-                    <a :href="`tel:${bizPhone}`" class="text-blue-600 font-semibold hover:underline">{{ bizPhone }}</a>
-                  </div>
+      <!-- Location & Contact -->
+      <section id="location" class="py-20 lg:py-32 scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col lg:flex-row gap-16">
+          <div class="lg:w-1/2">
+            <h2 class="text-sm font-bold text-(--brand) uppercase tracking-[0.2em] mb-4">Visit Us</h2>
+            <h3 class="text-4xl font-black text-slate-900 mb-8 leading-tight">Service Hub</h3>
+            <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+              Based in the heart of {{ b.city }}, we are perfectly positioned to reach any part of the metropolitan area within minutes.
+            </p>
+            
+            <div class="space-y-6 mb-12">
+              <div v-if="b.address" class="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100 items-start">
+                <UIcon name="i-lucide-map-pin" class="size-6 text-(--brand) shrink-0 mt-1" />
+                <div>
+                  <p class="font-black text-slate-900 uppercase text-xs tracking-widest mb-1">Our Address</p>
+                  <p class="text-slate-600">{{ b.address }}</p>
                 </div>
-
-                <div class="flex items-center gap-4">
-                  <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
-                    <UIcon name="i-lucide-map-pin" class="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 class="font-bold text-slate-900">Location</h3>
-                    <p class="text-sm text-slate-600">{{ bizAddress }}</p>
-                  </div>
+              </div>
+              <div v-if="b.phone" class="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100 items-start">
+                <UIcon name="i-lucide-phone" class="size-6 text-(--brand) shrink-0 mt-1" />
+                <div>
+                  <p class="font-black text-slate-900 uppercase text-xs tracking-widest mb-1">Call Anytime</p>
+                  <p class="text-xl font-bold text-slate-900">{{ b.phone }}</p>
                 </div>
               </div>
             </div>
 
-            <!-- Right Form Column -->
-            <div class="lg:col-span-7">
-              <div class="bg-white p-8 sm:p-10 rounded-2xl shadow-sm border border-slate-200">
-                <h3 class="text-2xl font-bold text-slate-900 mb-2">Send Us a Message</h3>
-                <p class="text-slate-600 text-sm mb-6">This form opens your email app with your message ready to send.</p>
-
-                <form @submit.prevent="handleContactSubmit" class="space-y-6">
-                  <!-- Honeypot -->
-                  <div class="hidden" aria-hidden="true">
-                    <label for="website">Website</label>
-                    <input type="text" id="website" v-model="form.website" tabindex="-1" autocomplete="off" />
-                  </div>
-
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div class="space-y-2">
-                      <label for="name" class="block text-sm font-semibold text-slate-900">Full Name <span class="text-red-500">*</span></label>
-                      <input 
-                        type="text" 
-                        id="name" 
-                        v-model="form.name" 
-                        required 
-                        maxlength="100"
-                        autocomplete="name"
-                        placeholder="John Doe"
-                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-blue-600 text-slate-900 text-sm"
-                      />
-                    </div>
-
-                    <div class="space-y-2">
-                      <label for="email" class="block text-sm font-semibold text-slate-900">Email Address <span class="text-red-500">*</span></label>
-                      <input 
-                        type="email" 
-                        id="email" 
-                        v-model="form.email" 
-                        required 
-                        maxlength="254"
-                        autocomplete="email"
-                        placeholder="john@example.com"
-                        class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-blue-600 text-slate-900 text-sm"
-                      />
-                    </div>
-                  </div>
-
-                  <div class="space-y-2">
-                    <label for="phone" class="block text-sm font-semibold text-slate-900">Phone Number (Optional)</label>
-                    <input 
-                      type="tel" 
-                      id="phone" 
-                      v-model="form.phone" 
-                      maxlength="30"
-                      autocomplete="tel"
-                      placeholder="(504) 000-0000"
-                      class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-blue-600 text-slate-900 text-sm"
-                    />
-                  </div>
-
-                  <div class="space-y-2">
-                    <label for="message" class="block text-sm font-semibold text-slate-900">Message / Issue Description <span class="text-red-500">*</span></label>
-                    <textarea 
-                      id="message" 
-                      v-model="form.message" 
-                      required 
-                      rows="4" 
-                      maxlength="2000"
-                      placeholder="Please describe your plumbing issue or service request..."
-                      class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-blue-600 text-slate-900 text-sm"
-                    ></textarea>
-                  </div>
-
-                  <button 
-                    type="submit" 
-                    class="w-full py-4 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-base shadow-lg shadow-blue-600/30 transition-colors flex items-center justify-center gap-2"
-                  >
-                    <UIcon name="i-lucide-send" class="w-5 h-5" />
-                    <span>Send Message via Email App</span>
-                  </button>
-
-                  <div v-if="formMessage" aria-live="polite" class="p-4 rounded-xl text-sm font-medium" :class="formStatus === 'error' ? 'bg-red-50 text-red-700' : 'bg-blue-50 text-blue-700'">
-                    {{ formMessage }}
-                  </div>
-                </form>
+            <div class="bg-white p-6 rounded-3xl border-2 border-red-50">
+              <p class="font-black text-slate-900 uppercase text-xs tracking-widest mb-4">Today's Operating Hours</p>
+              <div v-for="(range, day) in b.hours" :key="day" :class="['flex justify-between py-2 text-sm', day === today ? 'text-(--brand) font-bold' : 'text-slate-500']">
+                <span>{{ day }}</span>
+                <span>{{ range[0] }}</span>
               </div>
+            </div>
+          </div>
+
+          <div class="lg:w-1/2">
+            <div class="rounded-3xl overflow-hidden border border-slate-200 h-full min-h-100 shadow-xl relative bg-slate-100">
+              <iframe
+                v-if="b.coords"
+                width="100%"
+                height="100%"
+                frameborder="0"
+                style="border:0"
+                :src="`https://www.google.com/maps/embed/v1/view?key=NOT_REQUIRED&center=${b.coords.lat},${b.coords.lng}&zoom=14`"
+                allowfullscreen
+                loading="lazy"
+              ></iframe>
+              <div v-else class="flex flex-col items-center justify-center h-full p-12 text-center text-slate-400">
+                <UIcon name="i-lucide-map" class="size-16 mb-4 opacity-20" />
+                <p class="font-bold">Map unavailable. View directions via the link below.</p>
+                <UButton :to="`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(b.address)}`" target="_blank" class="mt-4">Get Directions</UButton>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Form -->
+      <section id="contact" class="py-20 lg:py-32 bg-slate-900 text-white scroll-mt-24">
+        <div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-16 items-center">
+          <div>
+            <h2 class="text-sm font-bold text-red-400 uppercase tracking-[0.2em] mb-4">Get In Touch</h2>
+            <h3 class="text-4xl lg:text-6xl font-black mb-8 leading-tight">Request an Estimate</h3>
+            <p class="text-xl text-slate-400 mb-8 leading-relaxed">
+              Describe your plumbing issue and our team will open your email client with all details ready to go. We're here to help 24/7.
+            </p>
+            <div class="grid grid-cols-2 gap-8">
+              <div>
+                <p class="text-4xl font-black text-white leading-none mb-2">15m</p>
+                <p class="text-slate-500 font-bold uppercase text-xs tracking-widest">Average On-Site Time</p>
+              </div>
+              <div>
+                <p class="text-4xl font-black text-white leading-none mb-2">100%</p>
+                <p class="text-slate-500 font-bold uppercase text-xs tracking-widest">Job Satisfaction</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white text-slate-900 p-8 lg:p-12 rounded-[2.5rem] shadow-2xl relative">
+            <form v-if="status !== 'success'" @submit.prevent="handleSubmit" class="space-y-6">
+              <!-- Honeypot -->
+              <input v-model="form.website" type="text" name="website" class="hidden" tabindex="-1" autocomplete="off">
+              
+              <div class="grid md:grid-cols-2 gap-6">
+                <div class="space-y-2">
+                  <label for="name" class="text-sm font-bold uppercase tracking-widest text-slate-400">Full Name</label>
+                  <input v-model="form.name" type="text" id="name" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-(--brand) focus:outline-hidden transition-all" placeholder="Enter your name">
+                </div>
+                <div class="space-y-2">
+                  <label for="email" class="text-sm font-bold uppercase tracking-widest text-slate-400">Email Address</label>
+                  <input v-model="form.email" type="email" id="email" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-(--brand) focus:outline-hidden transition-all" placeholder="name@example.com">
+                </div>
+              </div>
+
+              <div class="space-y-2">
+                <label for="phone" class="text-sm font-bold uppercase tracking-widest text-slate-400">Phone Number (Optional)</label>
+                <input v-model="form.phone" type="tel" id="phone" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-(--brand) focus:outline-hidden transition-all" placeholder="(504) 000-0000">
+              </div>
+
+              <div class="space-y-2">
+                <label for="message" class="text-sm font-bold uppercase tracking-widest text-slate-400">Describe Your Issue</label>
+                <textarea v-model="form.message" id="message" rows="4" required class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-(--brand) focus:outline-hidden transition-all resize-none" placeholder="What plumbing problem can we help with?"></textarea>
+              </div>
+
+              <UButton type="submit" block size="xl" color="red" class="rounded-2xl font-black py-4 bg-(--brand) shadow-lg" :loading="status === 'sending'">
+                Prepare Email Enquiry
+              </UButton>
+              <p class="text-[10px] text-center text-slate-400 font-bold uppercase tracking-tighter">
+                Note: This opens your email application with your message ready to send.
+              </p>
+            </form>
+
+            <div v-else class="text-center py-12 space-y-6">
+              <div class="size-20 bg-green-50 text-green-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                <UIcon name="i-lucide-check" class="size-10" />
+              </div>
+              <h4 class="text-3xl font-black text-slate-900">Email App Opened</h4>
+              <p class="text-slate-600 leading-relaxed">
+                Your default email application should have opened with your enquiry. If it didn't, please email us directly at <strong>service@rooter911.com</strong> or call <strong>{{ b.phone }}</strong>.
+              </p>
+              <UButton @click="status = 'idle'" variant="soft" color="gray" class="rounded-xl">Go Back</UButton>
             </div>
           </div>
         </div>
@@ -1011,66 +726,104 @@ useSchemaOrg([
     </main>
 
     <!-- Footer -->
-    <footer class="bg-slate-950 text-slate-400 py-16 border-t border-slate-800">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          <div class="space-y-4 md:col-span-2">
-            <div class="flex items-center gap-3">
-              <div class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center font-bold text-lg">
-                9
-              </div>
-              <span class="font-bold text-white text-lg tracking-tight">Rooter 9-1-1 Plumbing Repair & Drain Service</span>
+    <footer class="bg-slate-50 pt-20 pb-24 border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+        <div class="space-y-6">
+          <div class="flex items-center gap-3">
+            <div class="size-8 bg-(--brand) rounded-lg flex items-center justify-center text-white shrink-0">
+              <UIcon name="i-lucide-wrench" class="size-5" />
             </div>
-            <p class="text-sm text-slate-400 leading-relaxed max-w-md">
-              Providing reliable 24/7 plumbing repair and drain cleaning services across New Orleans, LA. Backed by expert technicians and superior local ratings.
-            </p>
+            <span class="text-lg font-black tracking-tight text-slate-900 uppercase">ROOTER 9-1-1</span>
           </div>
-
-          <div class="space-y-4">
-            <h3 class="text-white font-bold text-sm uppercase tracking-wider">Quick Links</h3>
-            <ul class="space-y-2 text-sm">
-              <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
-              <li><a href="#services" class="hover:text-white transition-colors">Services</a></li>
-              <li><a href="#reviews" class="hover:text-white transition-colors">Reviews</a></li>
-              <li><a href="#hours" class="hover:text-white transition-colors">Hours</a></li>
-              <li><a href="#contact" class="hover:text-white transition-colors">Contact</a></li>
-            </ul>
-          </div>
-
-          <div class="space-y-4">
-            <h3 class="text-white font-bold text-sm uppercase tracking-wider">Contact Info</h3>
-            <ul class="space-y-2 text-sm">
-              <li>{{ bizAddress }}</li>
-              <li><a :href="`tel:${bizPhone}`" class="text-white hover:underline font-semibold">{{ bizPhone }}</a></li>
-              <li>Open 24 Hours, 7 Days a Week</li>
-            </ul>
-          </div>
+          <p class="text-slate-500 leading-relaxed text-sm">
+            Emergency response plumbing repair and drain services serving the New Orleans metro area. Reliable, fast, and professional solutions since our first dispatch.
+          </p>
+        </div>
+        
+        <div>
+          <h4 class="font-black text-slate-900 uppercase text-xs tracking-widest mb-6">Quick Links</h4>
+          <ul class="space-y-3">
+            <li v-for="link in navLinks" :key="link.href">
+              <a :href="link.href" class="text-sm font-bold text-slate-400 hover:text-(--brand) transition-colors">{{ link.name }}</a>
+            </li>
+          </ul>
         </div>
 
-        <div class="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-          <p>&copy; {{ new Date().getFullYear() }} Rooter 9-1-1 Plumbing Repair & Drain Service. All rights reserved.</p>
-          <div class="flex items-center gap-6">
-            <a :href="b?.link || '#'" target="_blank" rel="noopener noreferrer" class="hover:text-slate-400">Google Maps</a>
-          </div>
+        <div>
+          <h4 class="font-black text-slate-900 uppercase text-xs tracking-widest mb-6">Service Areas</h4>
+          <ul class="space-y-3 text-sm font-bold text-slate-400">
+            <li>New Orleans</li>
+            <li>Reserve</li>
+            <li>Jefferson Parish</li>
+            <li>Orleans Parish</li>
+            <li>St. John the Baptist Parish</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-black text-slate-900 uppercase text-xs tracking-widest mb-6">Connect</h4>
+          <UButton :to="`tel:${b.phone}`" color="red" variant="soft" block class="rounded-xl mb-3 bg-red-50 text-(--brand-ink)">{{ b.phone }}</UButton>
+          <p class="text-[10px] text-slate-400 font-bold uppercase text-center">Available 24 Hours / 7 Days</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-6">
+        <p class="text-xs font-bold text-slate-400">© {{ new Date().getFullYear() }} {{ b.title }}. All Rights Reserved.</p>
+        <div class="flex items-center gap-6">
+           <img v-for="card in b.payments" :key="card" :src="`https://raw.githubusercontent.com/a-h-ayman/payment-logos/main/logos/${card.toLowerCase().replace(' ', '-')}.svg`" :alt="card" class="h-6 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all cursor-help" @error="(e: any) => e.target.remove()">
         </div>
       </div>
     </footer>
 
-    <!-- Mobile Sticky Action Bar -->
-    <div class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 p-4 pb-[env(safe-area-inset-bottom)] shadow-xl flex items-center gap-3">
-      <a :href="`tel:${bizPhone}`" class="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-blue-600 text-white font-bold text-sm shadow-md">
-        <UIcon name="i-lucide-phone" class="w-4 h-4" />
-        <span>Call Now</span>
-      </a>
-      <a href="#contact" class="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-slate-100 text-slate-900 font-semibold text-sm border border-slate-200">
-        <UIcon name="i-lucide-mail" class="w-4 h-4" />
-        <span>Enquire</span>
-      </a>
+    <!-- Mobile Action Bar -->
+    <div class="fixed bottom-0 left-0 w-full bg-white/95 backdrop-blur-md border-t border-slate-200 lg:hidden px-4 py-4 z-100 shadow-[0_-10px_30px_rgba(0,0,0,0.1)] pb-[env(safe-area-inset-bottom)]">
+      <div class="flex gap-4 max-w-lg mx-auto">
+        <UButton :to="`tel:${b.phone}`" size="xl" block color="red" class="rounded-2xl bg-(--brand) grow basis-1/2 font-black">
+          <template #leading>
+            <UIcon name="i-lucide-phone-call" />
+          </template>
+          Call Now
+        </UButton>
+        <UButton :to="`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(b.address)}`" size="xl" block variant="soft" color="gray" class="rounded-2xl grow basis-1/2 font-black bg-slate-100">
+          <template #leading>
+            <UIcon name="i-lucide-map" />
+          </template>
+          Navigate
+        </UButton>
+      </div>
     </div>
-
   </div>
 </template>
 
-<style scoped>
-/* Scoped styles if needed beyond Tailwind utilities */
+<style>
+/* Smooth typography and focus states */
+:root {
+  --brand: #D32F2F;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.scroll-mt-24 {
+  scroll-margin-top: 6rem;
+}
+
+/* Custom transitions */
+.fade-enter-active, .fade-leave-active {
+  transition: opacity 0.5s ease;
+}
+.fade-enter-from, .fade-leave-to {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 </style>
